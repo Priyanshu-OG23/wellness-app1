@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <title>Responsive Sign Up</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .left, .right {
+      height: 100vh;
+    }
+
+    .left {
+      width: 70vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fff;
+      animation: slideInLeft 0.6s ease-in forwards;
+    }
+
+    .right {
+      width: 30vw;
+      background-color: rgb(8, 150, 207);
+      animation: slideInRight 0.5s ease-in backwards;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .right h4 {
+      color: #fff;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .heading {
+      display: grid;
+      row-gap: 20px;
+      color: whitesmoke;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .userform {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    form input {
+      margin: 15px 0;
+      height: 50px;
+      width: 300px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      border-bottom: 1px solid grey;
+      outline: none;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    form button {
+      height: 50px;
+      width: 300px;
+      background-color: rgb(8, 150, 207);
+      border: none;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    form button:hover {
+      transform: scale(0.95);
+      background-image: linear-gradient(0deg, rgb(8, 150, 207), rgb(56, 138, 170));
+      box-shadow: 2px 2px 4px 3px rgba(0, 0, 0, 0.4);
+      color: whitesmoke;
+    }
+
+    .g-recaptcha {
+      margin: 15px 0;
+    }
+
+    /* 🔻 Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .left, .right {
+        width: 100%;
+        height: auto;
+        min-height: 50vh;
+      }
+
+      form input, form button {
+        width: 90%;
+        max-width: 300px;
+      }
+
+      .heading {
+        padding: 10px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .heading {
+        font-size: 14px;
+      }
+
+      .right h4 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="left">
+      <div class="userform">
+        <form action="" method="post" id="loginForm">
+          <input type="email" placeholder="Email Id" name="email" id="email" />
+          <input type="text" placeholder="UserName" name="username" id="username" />
+          <input type="number" placeholder="Mobile Phone" name="mobilePhone" id="phoneNumber" />
+          <input type="password" placeholder="Password" name="password" id="password" />
+          <div class="g-recaptcha" data-sitekey="6Lf_NZwrAAAAADV0jqgCAa4fHnGdiyiIggAf-KDv"></div>
+          <button type="submit">Signup</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="right">
+      <h4>WELCOME TO SIGN UP PAGE</h4>
+      <div class="heading">
+        <p>Join our wellness community today! Discover healthy habits, personalized tips, and feel better every day.</p>
+        <p>Sign up to start your journey toward a balanced and happier lifestyle.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
+      const email = document.getElementById("email").value;
+      const username = document.getElementById("username").value;
+      const phoneNumber = document.getElementById("phoneNumber").value;
+      const password = document.getElementById("password").value;
+
+      if (email === "" || username === "" || password === "") {
+        alert("All fields are required!");
+        event.preventDefault();
+        return;
+      }
+    });
+  </script>
+</body>
+</html>

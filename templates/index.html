@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Wellness App - Details Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #05668d;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      padding: 10px 20px;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-links li {
+      color: white;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .nav-links li:hover {
+      text-decoration: underline;
+      color: maroon;
+    }
+    .nav-links > li > a{
+      color: white;
+      text-decoration: none;
+    }
+    .nav-links > li > button
+    {
+      height: 30px;
+      border-radius: 2px  ;
+      font: bolder;
+      background-color:#05668d;
+      width: 70px;
+      color: white;
+      border: 1px solid darkblue;
+      border-radius: 4px;
+      cursor: pointer;
+
+
+
+      
+      
+    }
+
+    /* Layout */
+    .mainBody {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .aside {
+      flex: 1 1 300px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 9px 5px 8px rgba(0, 0, 0, 0.1);
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      line-height: 1.3;
+    }
+
+    .aside h1 {
+      color: #b66003;
+      margin-bottom: 10px;
+    }
+
+    .symptomColor
+    {
+        color: #b66003;
+    }
+
+
+    #disease_description,
+    #symptoms {
+      margin-top: 15px;
+      font-size: 16px;
+    
+    }
+
+    #symptoms ul {
+      margin-left: 20px;
+    }
+
+    .main {
+      flex: 2 1 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .green,
+    .red {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .greenHeader,
+    .redHeader {
+      padding: 15px;
+      text-align: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .greenHeader {
+      background-color: rgb(22, 83, 22);
+    }
+
+    .redHeader {
+      background-color: rgb(189, 9, 9);
+    }
+
+   
+    #whatToEat,
+    #whatToAvoid,
+    #indication,
+    #contraindication{
+      padding: 15px 25px;
+      background-color: #fdf6e3;
+    }
+
+    #whatToEat ul,
+    #whatToAvoid ul,
+    #indication,ul
+    #contraindication,ul{
+      padding-left: 20px;
+      list-style: disc;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .mainBody {
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 10px;
+        gap: 10px;
+      }
+    }
+
+    /* desgining contraindication  */
+
+    .indication{
+      height: 50px;
+      background-color: rgb(15, 157, 15);
+      color: white;
+    }
+
+    .contraIndication > h3
+    {
+      height: 30px;
+      background-color: rgb(195, 24, 24);
+      color: whitesmoke;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">WELLNESS APP</div>
+      <ul class="nav-links">
+        <li><a href="{% url 'homepage' %}">Home</a></li>
+        <li><a href="{% url 'signin' %}">SignIn</a></li>
+        <li><a href="{% url 'diet' %}">Diet</a></li>
+        <li>
+            <form action="{% url  'switch_role'%  }" method="post">
+              {%  csrf_token %}
+              <button type="submit" class="role-btn"> Switch Role</button>
+            </form>
+
+           
+        </li>
+        <li>
+           <p class="role-display">
+              Current Role:
+              <strong>
+                {{request.session.user_role | default:"user"}}
+              </strong> 
+
+            </p>
+        </li>
+
+      </ul>
+    </div>
+  </nav>
+
+  <section class="mainBody">
+<div class="aside">
+  {% for disease in diseases %}
+    <h1 id="IdentifyDisease">{{ disease.disease_name }}</h1>
+    <div id="disease_description">{{ disease.disease_description }}</div>
+    <div id="symptoms">
+      <p><strong class="symptomColor">Symptoms:</strong></p>
+      <ul>
+        {% for symptom in disease.symptom_list %}
+          <li>{{ symptom }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="main">
+  {% for disease in diseases %}
+    <!-- WHAT TO EAT -->
+    <div class="green">
+      <div class="greenHeader">WHAT TO EAT</div>
+      <div id="whatToEat">
+        {% if disease.eat_list %}
+          <ul>
+            {% for item in disease.eat_list %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No Data Available</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- INDICATION -->
+    <div class="green">
+      <div class="greenHeader">INDICATION</div>
+      <div id="indication">
+        {% if disease.indication_list %}
+          <ul>
+            {% for item in disease.indication_list %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No Data Available</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- WHAT TO AVOID -->
+    <div class="red">
+      <div class="redHeader">FOODS TO AVOID</div>
+      <div id="whatToAvoid">
+        {% if disease.avoid_list %}
+          <ul>
+            {% for item in disease.avoid_list %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No Data Available</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- CONTRAINDICATION -->
+    <div class="red">
+      <div class="redHeader">CONTRAINDICATION</div>
+      <div id="contraindication">
+        {% if disease.contra_list %}
+          <ul>
+            {% for item in disease.contra_list %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No Data Available</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+
+     
+  </section>
+
+  <script>
+    // const diseaseName = localStorage.getItem("disease");
+
+    // if (diseaseName) {
+    //   document.getElementById("IdentifyDisease").innerText = diseaseName;
+    // } else {
+    //   alert("You have not entered any disease name.");
+    //   document.getE  lementById("IdentifyDisease").innerText = "No disease entered.";
+    // }
+
+    
+
+    // fetch("disease/digestive.json")
+    //   .then((response) => response.json())
+    //   .then((data) => {
+    //     const aside = document.getElementById("disease_description");
+    //     const symptoms = document.getElementById("symptoms");
+    //     const whatToEat = document.getElementById("whatToEat");
+    //     const whatToAvoid = document.getElementById("whatToAvoid");
+    //     const indication=document.getElementById('indication');
+    //     const contraindication=document.getElementById('contraindication')
+
+    //     const matchedKey = Object.keys(data).find(
+    //       (key) => key.toLowerCase() === diseaseName.toLowerCase()
+    //     );
+
+    //     if (!matchedKey) {
+    //       aside.innerHTML = `<p>Disease "${diseaseName}" not found in the database.</p>`;
+    //       return;
+    //     }
+
+    //     const info = data[matchedKey];
+
+    //     aside.innerHTML = `<p>${info.description}</p>`;
+
+    //     symptoms.innerHTML = `
+    //       <p><strong>Symptoms:</strong></p>
+    //       <ul>${info.symptoms.map((sym) => `<li>${sym}</li>`).join("")}</ul>
+    //     `;
+
+    //     whatToEat.innerHTML = `
+    //       <ul>${info["what to eat"].map((item) => `<li>${item}</li>`).join("")}</ul>
+    //     `;
+
+    //     whatToAvoid.innerHTML = `
+    //       <ul>${info["what to avoid"].map((item) => `<li>${item}</li>`).join("")}</ul>
+    //     `;
+
+    //     indication.innerHTML=`<ul>${info["indication"].map((item)=>`<li>${item}</li>`).join("")}</ul>
+    //     `;
+    //     contraindication.innerHTML=`<ul> ${info["contraindication"].map((item)=>`<li>${item}</li>`).join("")}</ul>
+    //     `;
+
+
+
+        
+    //   })
+    //   .catch((error) => {
+    //     console.error("Error loading JSON:", error);
+    //   });
+  </script>
+</body>
+</html>

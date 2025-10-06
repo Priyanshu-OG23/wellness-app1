@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Login Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+    }
+
+    .main_div {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .left_div,
+    .right_div {
+      flex: 1 1 50%;
+      padding: 40px 20px;
+    }
+
+    .left_div {
+      background: linear-gradient(270deg, whitesmoke, white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left_div input[type="text"],
+    .left_div input[type="password"] {
+      height: 45px;
+      margin: 15px 0;
+      padding: 10px;
+      width: 80%;
+      margin-left: 20px;
+      border: none;
+      border-bottom: 2px solid grey;
+      border-radius: 10px;
+      font-weight: bold;
+      border: 1px solid #ccc;
+    }
+
+    .left_div input[type="radio"] {
+      height: 20px;
+      margin-left: 0;
+    }
+
+    .left_div label {
+      margin-left: 20px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .left_div button {
+      height: 45px;
+      width: 80%;
+      margin: 20px 0 0 20px;
+      border-radius: 7px;
+      border: none;
+      color: whitesmoke;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(270deg, rgb(38, 67, 64), rgb(2, 56, 56));
+    }
+
+    .left_div button:hover {
+      transform: scale(0.98);
+      transition: 0.3s ease;
+      background: linear-gradient(0deg, rgb(226, 151, 11), orangered);
+    }
+
+    .right_div {
+      background: linear-gradient(270deg, rgb(38, 67, 64), rgb(2, 56, 56));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 30px;
+    }
+
+    .right_div h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: beige;
+    }
+
+    .right_div p {
+      font-size: 16px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .signUp {
+      text-align: center;
+      padding: 15px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .signUp a {
+      color: white;
+      text-decoration: underline;
+      margin-left: 10px;
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 768px) {
+      .left_div,
+      .right_div {
+        flex: 1 1 100%;
+      }
+
+      .left_div input[type="text"],
+      .left_div input[type="password"],
+      .left_div button {
+        width: 90%;
+        margin-left: 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main_div">
+    <div class="left_div">
+      <input type="text" placeholder="UserName" class="usernameInput" />
+      <input type="password" placeholder="Password" class="passwordInput" />
+
+      <label>
+        <input type="radio" onclick="toggleRadio(this)" id="myradio" />
+        Accept terms and agreement
+      </label>
+
+      <button type="submit">SIGN IN</button>
+    </div>
+
+    <div class="right_div">
+      <h3>WELCOME TO WELLNESS APP</h3>
+      <p>
+        Welcome to our wellness app – your companion for natural healing, healthy living, and balanced nutrition. Whether you're recovering from a mild illness or aiming for better well-being, we're here to guide you with food-based remedies and personalized wellness support.
+      </p>
+
+      <div class="signUp">
+        No account yet?
+        <a href="{% url 'signup' %}">Sign up</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isChecked = false;
+    function toggleRadio(radio) {
+      radio.checked = !isChecked;
+      isChecked = !isChecked;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Status</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Database Connection Test</h1>
+    
+    {% if "✅" in status %}
+        <p class="success">{{ status }}</p>
+    {% else %}
+        <p class="error">{{ status }}</p>
+        <p><strong>Error:</strong> {{ error }}</p>
+    {% endif %}
+</body>
+</html>

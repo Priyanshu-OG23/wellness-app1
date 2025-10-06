@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disease Input</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <style>
+        /* Your existing styles (unchanged) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #EDE7F6;
+        }
+
+        .navbar {
+            width: 100%;
+            min-height: 70px;
+            background: linear-gradient(to right, #4303ba, #3e0371);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 6px 15px 10px rgba(56, 55, 55, 0.2);
+        }
+
+        .main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 150px;
+        }
+
+        #DiseaseName {
+            height: 50px;
+            width: 300px;
+            border-radius: 30px;
+            padding: 0 20px;
+            border: 1px solid #ccc;
+            font-size: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .main > form > button {
+            height: 45px;
+            width: 150px;
+            border-radius: 10px;
+            background-color: #4a00e0;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .main > form > button:hover {
+            background-image: linear-gradient(to top,rgb(174, 25, 174),rgb(138, 106, 46));
+            box-shadow:4px 5px  3px rgb(182, 179, 179);
+        }
+
+
+        #suggestions {
+        list-style: none;
+        
+        width: 300px;
+        margin-top: 5px;
+        background: white;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        max-height: 200px;
+        overflow-y: auto;
+        position: absolute;
+        z-index: 10;
+    }
+
+    #suggestions li {
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    #suggestions li:hover {
+        background: #e3cbcb;
+    }
+
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        Wellness Disease Checker
+    </div>
+
+    <div class="main">
+        <form method="get" action="{% url 'index' %}">
+            <input name="searchquery" type="text" placeholder="Enter the disease name" id="DiseaseName" required>
+            <ul id="suggestions"></ul>
+            <button type="submitwowork">SUBMIT</button>
+        </form>
+    </div>
+
+
+    <script>
+        function updateDisease(event) 
+        {
+            event.preventDefault();
+            const userinput = document.getElementById('DiseaseName').value.trim();
+            if (userinput) {
+                localStorage.setItem('disease', userinput);
+
+                // this code will navigate the 
+                window.location.href = "{% url 'index' %}";
+            } else {
+                alert("Please enter a disease name.");
+            }
+            return false;
+        }
+
+     document.getElementById('DiseaseName').addEventListener("keyup", function () {
+    let query = this.value;
+    if (query.length > 1) {
+        fetch(`/autocomplete/?term=${query}`)
+            .then(response => response.json())
+            .then(data => {
+                let suggestionsBox = document.getElementById("suggestions");
+                suggestionsBox.innerHTML = "";
+
+                data.forEach(item => {
+                    let li = document.createElement("li");
+                    li.textContent = item;
+
+                    li.addEventListener("click", function () {
+                        document.getElementById("DiseaseName").value = item;
+                        suggestionsBox.innerHTML = "";
+                    });
+
+                    suggestionsBox.appendChild(li);
+                });
+            });
+    }
+});
+
+        
+
+
+    </script>
+
+</body>
+</html>
